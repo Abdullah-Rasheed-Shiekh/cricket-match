@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_cricket_team_tree" model="ir.ui.view">
+        <field name="name">cricket.team.tree</field>
+        <field name="model">cricket.team</field>
+        <field name="arch" type="xml">
+            <tree string="Teams">
+                <field name="name"/>
+                <field name="captain_id"/>
+                <field name="player_count" string="Players"/>
+                <field name="matches_played"/>
+                <field name="matches_won"/>
+                <field name="total_points"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_cricket_team_form" model="ir.ui.view">
+        <field name="name">cricket.team.form</field>
+        <field name="model">cricket.team</field>
+        <field name="arch" type="xml">
+            <form string="Team">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_players" type="object"
+                                class="oe_stat_button" icon="fa-users">
+                            <field name="player_count" widget="statinfo" string="Players"/>
+                        </button>
+                        <button name="action_view_matches" type="object"
+                                class="oe_stat_button" icon="fa-calendar">
+                            <field name="match_count" widget="statinfo" string="Matches"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Team Name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="captain_id"/>
+                        </group>
+                        <group>
+                            <field name="matches_played"/>
+                            <field name="matches_won"/>
+                            <field name="total_points"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Players">
+                            <field name="player_ids">
+                                <tree editable="bottom">
+                                    <field name="name"/>
+                                    <field name="age"/>
+                                    <field name="role"/>
+                                    <field name="total_runs"/>
+                                    <field name="total_matches"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_cricket_team_search" model="ir.ui.view">
+        <field name="name">cricket.team.search</field>
+        <field name="model">cricket.team</field>
+        <field name="arch" type="xml">
+            <search string="Search Teams">
+                <field name="name"/>
+                <field name="captain_id"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_cricket_team" model="ir.actions.act_window">
+        <field name="name">Teams</field>
+        <field name="res_model">cricket.team</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+</odoo>

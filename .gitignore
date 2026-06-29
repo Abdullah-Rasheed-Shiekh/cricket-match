@@ -1,0 +1,16 @@
+# Python
+*.py[co]
+*~
+__pycache__/
+
+# Project directories to exclude
+/env/
+/src/
+/filestore/
+/logs/
+
+# Hidden files (except .gitignore itself)
+.*
+!.gitignore
+!.vscode
+!.vscode/

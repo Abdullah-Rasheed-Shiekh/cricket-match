@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cricket_match_tree" model="ir.ui.view">
+        <field name="name">cricket.match.tree</field>
+        <field name="model">cricket.match</field>
+        <field name="arch" type="xml">
+            <tree string="Matches"
+                decoration-success="state == 'done'"
+                decoration-info="state == 'ongoing'"
+                decoration-muted="state == 'draft'">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="team_alpha_id"/>
+                <field name="total_runs_team_alpha"/>
+                <field name="team_bravo_id"/>
+                <field name="total_runs_team_bravo"/>
+                <field name="winner_id"/>
+                <field name="state" widget="badge"/>
+            </tree>
+        </field>
+    </record>
+
+
+    <record id="view_cricket_match_form" model="ir.ui.view">
+        <field name="name">cricket.match.form</field>
+        <field name="model">cricket.match</field>
+        <field name="arch" type="xml">
+            <form string="Match">
+                <header>
+                    <button name="action_start" type="object" string="Start Match" class="oe_highlight" invisible="state != 'draft'"/>
+                    <button name="action_done" type="object" string="Mark as Done" class="oe_highlight" invisible="state != 'ongoing'"/>
+                    <button name="action_reset_to_draft" type="object" string="Reset To Draft" class="oe_highlight" invisible="state != 'done'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,ongoing,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <field name="date"/>
+                    </group>
+                    <group string="Teams">
+                        <group>
+                            <field name="team_alpha_id"/>
+                            <field name="total_runs_team_alpha"/>
+                        </group>
+                        <group>
+                            <field name="team_bravo_id"/>
+                            <field name="total_runs_team_bravo"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="winner_id"/>
+                        <field name="is_draw"/>
+                    </group>
+                    <notebook>
+                        <page string="Performances">
+                            <field name="performance_ids">
+                                <tree editable="bottom">
+                                    <field name="player_id"/>
+                                    <field name="team_id"/>
+                                    <field name="runs"/>
+                                    <field name="balls_faced"/>
+                                    <field name="strike_rate"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_cricket_match_search" model="ir.ui.view">
+        <field name="name">cricket.match.search</field>
+        <field name="model">cricket.match</field>
+        <field name="arch" type="xml">
+            <search string = "Search Matches">
+                <field name="name"/>
+                <field name="team_alpha_id"/>
+                <field name ="team_bravo_id"/>
+                <filter string="Draft" name="filter_draft" domain="[('state','=','draft')]"/>
+                <filter string="Ongoing" name="filter_ongoing" domain="[('state','=','ongoing')]"/>
+                <filter string="Done" name="filter_done" domain="[('state','=','done')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Status" name="groupby_state" context="{'group_by':'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_cricket_match" model="ir.actions.act_window">
+        <field name="name">Matches</field>
+        <field name="res_model">cricket.match</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+</odoo>

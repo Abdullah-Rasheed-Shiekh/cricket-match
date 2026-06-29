@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_cricket_team,cricket.team,model_cricket_team,base.group_user,1,1,1,1
+access_cricket_player,cricket.player,model_cricket_player,base.group_user,1,1,1,1
+access_cricket_match,cricket.match,model_cricket_match,base.group_user,1,1,1,1
+access_cricket_performance,cricket.performance,model_cricket_performance,base.group_user,1,1,1,1

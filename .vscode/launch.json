@@ -1,0 +1,19 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Start Odoo 17",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/src/odoo/odoo-bin",
+            "args": [
+                "-c", "${workspaceFolder}/odoo-dev.cfg",
+                "-d", "cricket-match",
+                "--dev", "all"
+            ],
+            "python": "/home/odoo17/cricket-match/env/bin/python3",
+            "console": "integratedTerminal",
+            "justMyCode": false
+        }
+    ]
+}

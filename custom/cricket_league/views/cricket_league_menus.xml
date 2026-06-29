@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_cricket_league_root" name="Cricket League" sequence="60"/>
+    <menuitem id="menu_cricket_team" name="Teams" parent="menu_cricket_league_root" action="action_cricket_team" sequence="10"/>
+    <menuitem id="menu_cricket_player" name="Players" parent="menu_cricket_league_root" action="action_cricket_player" sequence="20"/>
+    <menuitem id="menu_cricket_match" name="Matches" parent="menu_cricket_league_root" action="action_cricket_match" sequence="30"/>
+    <menuitem id="menu_cricket_performance" name="Performance" parent="menu_cricket_league_root" action="action_cricket_performance" sequence="40"/>
+</odoo> 

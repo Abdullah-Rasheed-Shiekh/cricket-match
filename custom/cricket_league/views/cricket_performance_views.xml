@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_cricket_performance_tree" model="ir.ui.view">
+        <field name="name">cricket.performance.tree</field>
+        <field name="model">cricket.performance</field>
+        <field name="arch" type="xml">
+            <tree string="Performances">
+                <field name="match_id"/>
+                <field name="player_id"/>
+                <field name="team_id"/>
+                <field name="runs"/>
+                <field name="balls_faced"/>
+                <field name="strike_rate"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_cricket_performance_form" model="ir.ui.view">
+        <field name="name">cricket.performance.form</field>
+        <field name="model">cricket.performance</field>
+        <field name="arch" type="xml">
+            <form string="Performance">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="match_id"/>
+                            <field name="player_id"/>
+                            <field name="team_id"/>
+                        </group>
+                        <group>
+                            <field name="runs"/>
+                            <field name="balls_faced"/>
+                            <field name="strike_rate"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_cricket_performance" model="ir.actions.act_window">
+        <field name="name">Performances</field>
+        <field name="res_model">cricket.performance</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+</odoo>
