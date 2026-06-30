@@ -10,8 +10,13 @@
                 <field name="age"/>
                 <field name="role"/>
                 <field name="team_id"/>
-                <field name="total_runs"/>
-                <field name="total_matches"/>
+                <field name="total_runs" optional="show"/>
+                <field name="total_matches" optional="show"/>
+                <field name="career_strike_rate" optional="hide"/>
+                <field name="total_wickets" optional="hide"/>
+                <field name="career_economy_rate" optional="hide"/>
+                <field name="total_catches" optional="hide"/>
+                <field name="total_stumpings" optional="hide"/>
             </tree>
         </field>
     </record>
@@ -22,6 +27,7 @@
         <field name="arch" type="xml">
             <form string="Player">
                 <sheet>
+                    <field name="image" widget="image" class="oe_avatar"/>
                     <div class="oe_title">
                         <h1>
                             <field name="name" placeholder="Player Name"/>
@@ -33,11 +39,28 @@
                             <field name="role"/>
                             <field name="team_id"/>
                         </group>
-                        <group>
-                            <field name="total_runs"/>
-                            <field name="total_matches"/>
-                        </group>
                     </group>
+
+                    <group string="Batting Career" invisible="role == 'bowler'">
+                        <field name="total_runs"/>
+                        <field name="total_matches"/>
+                        <field name="total_balls_faced"/>
+                        <field name="career_strike_rate"/>
+                    </group>
+
+                    <group string="Bowling Career" invisible="role not in ('bowler', 'all_rounder')">
+                        <field name="total_wickets"/>
+                        <field name="total_overs_bowled"/>
+                        <field name="total_maidens"/>
+                        <field name="total_runs_conceded"/>
+                        <field name="career_economy_rate"/>
+                    </group>
+
+                    <group string="Fielding (Wicket-Keeper)" invisible="role != 'wicket_keeper'">
+                        <field name="total_catches"/>
+                        <field name="total_stumpings"/>
+                    </group>
+
                     <notebook>
                         <page string="Performances">
                             <field name="performance_ids">
@@ -46,6 +69,10 @@
                                     <field name="runs"/>
                                     <field name="balls_faced"/>
                                     <field name="strike_rate"/>
+                                    <field name="wickets_taken" optional="hide"/>
+                                    <field name="economy_rate" optional="hide"/>
+                                    <field name="catches_taken" optional="hide"/>
+                                    <field name="stumpings_done" optional="hide"/>
                                 </tree>
                             </field>
                         </page>
@@ -69,14 +96,84 @@
                     <filter string="Team" name="groupby_team" context="{'group_by': 'team_id'}"/>
                     <filter string="Role" name="groupby_role" context="{'group_by': 'role'}"/>
                 </group>
+                <searchpanel>
+                    <field name="team_id" string="Team" icon="fa-users" select="multi" enable_counters="1"/>
+                    <field name="role" string="Role" icon="fa-user" select="multi" enable_counters="1"/>
+                </searchpanel>
             </search>
+        </field>
+    </record>
+
+    <record id="view_cricket_player_kanban" model="ir.ui.view">
+        <field name="name">cricket.player.kanban</field>
+        <field name="model">cricket.player</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="role" class="o_kanban_small_column" quick_create="false">
+                <field name="name"/>
+                <field name="image"/>
+                <field name="age"/>
+                <field name="role"/>
+                <field name="team_id"/>
+                <field name="total_runs"/>
+                <field name="total_matches"/>
+                <field name="total_wickets"/>
+                <field name="career_economy_rate"/>
+                <field name="total_catches"/>
+                <field name="total_stumpings"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click o_kanban_record">
+                            <div class="o_kanban_record_top">
+                                <img t-att-src="kanban_image('cricket.player', 'image', record.id.raw_value)"
+                                     class="o_kanban_image rounded-circle"
+                                     style="width:48px;height:48px;object-fit:cover;"
+                                     alt="Player photo"/>
+                                <div class="o_kanban_record_title ms-2">
+                                    <strong><field name="name"/></strong>
+                                    <div class="text-muted">
+                                        <field name="role"/> · Age <field name="age"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="o_kanban_record_bottom">
+                                <div class="oe_kanban_bottom_left">
+                                    <t t-if="record.role.raw_value == 'bowler'">
+                                        <span class="badge text-bg-danger">
+                                            Wkts: <field name="total_wickets"/>
+                                        </span>
+                                        <span class="badge text-bg-secondary">
+                                            Econ: <field name="career_economy_rate"/>
+                                        </span>
+                                    </t>
+                                    <t t-elif="record.role.raw_value == 'wicket_keeper'">
+                                        <span class="badge text-bg-info">
+                                            Catches: <field name="total_catches"/>
+                                        </span>
+                                        <span class="badge text-bg-secondary">
+                                            Stump: <field name="total_stumpings"/>
+                                        </span>
+                                    </t>
+                                    <t t-else="">
+                                        <span class="badge text-bg-info">
+                                            Runs: <field name="total_runs"/>
+                                        </span>
+                                        <span class="badge text-bg-secondary">
+                                            Matches: <field name="total_matches"/>
+                                        </span>
+                                    </t>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
         </field>
     </record>
 
     <record id="action_cricket_player" model="ir.actions.act_window">
         <field name="name">Players</field>
         <field name="res_model">cricket.player</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">kanban,tree,form</field>
     </record>
 
 </odoo>

@@ -12,7 +12,7 @@ class CricketMatch(models.Model):
         default=lambda self: self.env['ir.sequence'].next_by_code('cricket.match') or 'New',
     )
 
-    date = fields.Char(string='Match Date', default=fields.Date.context_today, required=True)
+    date = fields.Date(string='Match Date', default=fields.Date.context_today, required=True)
     team_alpha_id = fields.Many2one('cricket.team', string = 'Team Alpha', required=True)
     team_bravo_id = fields.Many2one('cricket.team', string = 'Team Bravo', required=True)
     performance_ids = fields.One2many('cricket.performance','match_id',string='Performances')

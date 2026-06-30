@@ -2,43 +2,66 @@
 <odoo>
 
     <record id="view_cricket_performance_tree" model="ir.ui.view">
-        <field name="name">cricket.performance.tree</field>
-        <field name="model">cricket.performance</field>
-        <field name="arch" type="xml">
-            <tree string="Performances">
-                <field name="match_id"/>
-                <field name="player_id"/>
-                <field name="team_id"/>
-                <field name="runs"/>
-                <field name="balls_faced"/>
-                <field name="strike_rate"/>
-            </tree>
-        </field>
+    <field name="name">cricket.performance.tree</field>
+    <field name="model">cricket.performance</field>
+    <field name="arch" type="xml">
+        <tree string="Performances">
+            <field name="match_id"/>
+            <field name="player_id"/>
+            <field name="team_id"/>
+            <field name="player_role" optional="show"/>
+            <field name="runs" optional="show"/>
+            <field name="balls_faced" optional="show"/>
+            <field name="strike_rate" optional="show"/>
+            <field name="balls_bowled" optional="hide"/>
+            <field name="overs_bowled" optional="hide"/>
+            <field name="maidens" optional="hide"/>
+            <field name="wickets_taken" optional="hide"/>
+            <field name="runs_conceded" optional="hide"/>
+            <field name="economy_rate" optional="hide"/>
+            <field name="catches_taken" optional="hide"/>
+            <field name="stumpings_done" optional="hide"/>
+        </tree>
+    </field>
     </record>
 
     <record id="view_cricket_performance_form" model="ir.ui.view">
-        <field name="name">cricket.performance.form</field>
-        <field name="model">cricket.performance</field>
-        <field name="arch" type="xml">
-            <form string="Performance">
-                <sheet>
-                    <group>
-                        <group>
-                            <field name="match_id"/>
-                            <field name="player_id"/>
-                            <field name="team_id"/>
-                        </group>
-                        <group>
-                            <field name="runs"/>
-                            <field name="balls_faced"/>
-                            <field name="strike_rate"/>
-                        </group>
-                    </group>
-                </sheet>
-            </form>
-        </field>
-    </record>
+    <field name="name">cricket.performance.form</field>
+    <field name="model">cricket.performance</field>
+    <field name="arch" type="xml">
+        <form string="Performance">
+            <sheet>
+                <group>
+                    <field name="match_id"/>
+                    <field name="player_id"/>
+                    <field name="team_id"/>
+                    <field name="player_role"/>
+                </group>
 
+                <group string="Batting" invisible="player_role == 'bowler'">
+                    <field name="runs"/>
+                    <field name="balls_faced"/>
+                    <field name="strike_rate"/>
+                </group>
+
+                <group string="Bowling" invisible="player_role not in ('bowler', 'all_rounder')">
+                    <field name="balls_bowled"/>
+                    <field name="overs_bowled"/>
+                    <field name="maidens"/>
+                    <field name="wickets_taken"/>
+                    <field name="runs_conceded"/>
+                    <field name="economy_rate"/>
+                </group>
+
+                <group string="Fielding (Wicket-Keeper)" invisible="player_role != 'wicket_keeper'">
+                    <field name="catches_taken"/>
+                    <field name="stumpings_done"/>
+                </group>
+            </sheet>
+        </form>
+    </field>
+    </record>
+    
     <record id="action_cricket_performance" model="ir.actions.act_window">
         <field name="name">Performances</field>
         <field name="res_model">cricket.performance</field>

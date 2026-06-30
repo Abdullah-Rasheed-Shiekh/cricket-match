@@ -20,8 +20,8 @@ class CricketTeam(models.Model):
     player_count = fields.Integer(compute='_compute_player_count', string='Player Count')
     match_count = fields.Integer(compute='_compute_match_count')
     matches_played = fields.Integer(compute='_compute_match_stats',string='Matches Played', store=True)
-    matches_won = fields.Integer(compute='_compute_match_stats',string='Matches Won',stored=True)
-    total_points = fields.Integer(compute='_compute_match_stats',strong='Total Points',store=True)
+    matches_won = fields.Integer(compute='_compute_match_stats',string='Matches Won',store=True)
+    total_points = fields.Integer(compute='_compute_match_stats',string='Total Points',store=True)
 
     _sql_constraints = [
         ('unique_team_name','unique(name)','A team with this name already exists'),
