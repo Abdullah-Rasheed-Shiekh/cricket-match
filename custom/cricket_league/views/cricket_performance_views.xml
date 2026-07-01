@@ -36,6 +36,7 @@
                     <field name="player_id"/>
                     <field name="team_id"/>
                     <field name="player_role"/>
+                    <field name="internal_notes"/>
                 </group>
 
                 <group string="Batting" invisible="player_role == 'bowler'">

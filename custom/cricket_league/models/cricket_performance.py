@@ -11,6 +11,7 @@ class CricketPerformance(models.Model):
     match_id = fields.Many2one('cricket.match',string='Match',required=True, ondelete='cascade')
     team_id = fields.Many2one('cricket.team',string='Team',related='player_id.team_id',store=True, readonly=True)
     player_role = fields.Selection(related='player_id.role', string='Role', store=True, readonly=True)
+    internal_notes = fields.Text(groups='cricket_league.group_cricket_manager')
 
     _sql_constraints = [
         ('unique_player_per_match','unique(player_id,match_id)', 'This player already has a performance record for this match')

@@ -1,5 +1,9 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_cricket_team,cricket.team,model_cricket_team,base.group_user,1,1,1,1
-access_cricket_player,cricket.player,model_cricket_player,base.group_user,1,1,1,1
-access_cricket_match,cricket.match,model_cricket_match,base.group_user,1,1,1,1
-access_cricket_performance,cricket.performance,model_cricket_performance,base.group_user,1,1,1,1
+access_cricket_team_user,cricket.team.user,model_cricket_team,group_cricket_user,1,0,0,0
+access_cricket_team_manager,cricket.team.manager,model_cricket_team,group_cricket_manager,1,1,1,1
+access_cricket_player_user,cricket.player.user,model_cricket_player,group_cricket_user,1,1,1,0
+access_cricket_player_manager,cricket.player.manager,model_cricket_player,group_cricket_manager,1,1,1,1
+access_cricket_match_user,cricket.match.user,model_cricket_match,group_cricket_user,1,1,1,0
+access_cricket_match_manager,cricket.match.manager,model_cricket_match,group_cricket_manager,1,1,1,1
+access_cricket_performance_user,cricket.performance.user,model_cricket_performance,group_cricket_user,1,1,1,0
+access_cricket_performance_manager,cricket.performance.manager,model_cricket_performance,group_cricket_manager,1,1,1,1

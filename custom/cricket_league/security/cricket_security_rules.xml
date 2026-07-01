@@ -1,0 +1,15 @@
+<odoo noupdate="1">
+    <record id="cricket_manager_all_players" model="ir.rule">
+        <field name="name">Cricket Manager: All Players</field>
+        <field name="model_id" ref="model_cricket_player"/>
+        <field name="groups" eval="[(4, ref('group_cricket_manager'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+
+    <record id="cricket_manager_all_matches" model="ir.rule">
+        <field name="name">Cricket Manager: All Matches</field>
+        <field name="model_id" ref="model_cricket_match"/>
+        <field name="groups" eval="[(4, ref('group_cricket_manager'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+</odoo>

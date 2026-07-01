@@ -4,7 +4,7 @@ from odoo.exceptions import ValidationError
 
 class CricketMatch(models.Model):
     _name = 'cricket.match'
-    _desciption = 'Cricket Match Model For Cricket League Module'
+    _description = 'Cricket Match Model For Cricket League Module'
     _order = 'date desc, name desc'
 
     name = fields.Char(
@@ -19,7 +19,7 @@ class CricketMatch(models.Model):
 
     total_runs_team_alpha = fields.Integer(compute='_compute_totals',string='Team Alpha Total',store=True)
     total_runs_team_bravo = fields.Integer(compute='_compute_totals',string='Team Bravo Total',store=True)
-    winner_id = fields.Many2one('cricket.team',compute='_compute_totals', string='Winner', store=True)
+    winner_id = fields.Many2one('cricket.team', compute='_compute_totals', string='Winner', store=True, groups='cricket_league.group_cricket_manager',)
     is_draw = fields.Boolean(compute='_compute_totals',string='Match Drawn', store=True)
 
     state = fields.Selection([
@@ -79,8 +79,8 @@ class CricketMatch(models.Model):
         for match in self:
             if match.state != 'ongoing':
                 raise ValidationError('Only an Ongoing match can be marked as Done.')
-            match._compute_totals()
-            match.state = 'done'
+            match.sudo()._compute_totals()
+            match.sudo().write({'state': 'done'})
     
     def action_reset_to_draft(self):
         self.write({'state':'draft'})
